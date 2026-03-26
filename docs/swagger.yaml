@@ -1,0 +1,57 @@
+basePath: /
+definitions:
+  main.Book:
+    properties:
+      author:
+        type: string
+      id:
+        type: integer
+      title:
+        type: string
+    required:
+    - author
+    - title
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Questo è un server di esempio per gestire libri.
+  title: Esempio API Go con GORM
+  version: "1.0"
+paths:
+  /books:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/main.Book'
+            type: array
+      summary: Lista tutti i libri
+      tags:
+      - books
+    post:
+      consumes:
+      - application/json
+      description: Salva un libro nel database SQLite
+      parameters:
+      - description: Dati del libro
+        in: body
+        name: book
+        required: true
+        schema:
+          $ref: '#/definitions/main.Book'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.Book'
+      summary: Crea un nuovo libro
+      tags:
+      - books
+swagger: "2.0"
